@@ -1,4 +1,3 @@
-## Class diagram 
 ```mermaid
 classDiagram
     Company --> Site : + Sites List Site
