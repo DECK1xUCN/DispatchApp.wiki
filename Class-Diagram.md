@@ -8,7 +8,7 @@ classDiagram
     DailyUpdate --> Maintenance : - Maintenances List Maintenance
     DailyFlightReport --> DailyUpdate : - DailyUpdate DailyUpdate
     Site --> SiteType : - SiteType SiteType
-    Flight --> DelayCode : - DelayCode? DelayCode
+    Flight --> DelayCode : - DelayCodes List DelayCode
 
     class Company {
         -Long Id
@@ -83,4 +83,5 @@ classDiagram
         -Boolean Unplanned
         -Int DurationMinutes
     }
+
 ```
