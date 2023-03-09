@@ -3,15 +3,17 @@ classDiagram
     Company --> Site : - Sites List Site
     Company --> DailyFlightReport: - DailyFlightReports List DailyFlightReport
     DailyFlightReport --> Flight : - Flights List Flight
-    Flight --> Site : - Site To \n- Site From \n- Site Via
+    Flight --> Site : - Site To \n- Site From \n- Site list Via
     DailyUpdate --> NoFlightReport : - NoFlightReport? NoFlightReport
     NoFlightReport --> Maintenance : - Maintenance Maintenance
     NoFlightReport --> BaseAndEquipment : - BaseAndEquipment BaseAndEquipment 
     DailyFlightReport --> DailyUpdate : - DailyUpdate DailyUpdate
+    DailyFlightReport --> Helicopter : - Helicopters list Helicopter
     Site --> SiteType : - SiteType SiteType
     Site --> Location : - Locations list Location
     Flight --> DelayCode : - DelayCodes List DelayCode
     Location --> LocationType : - LocationType LocationType
+    
 
     class Company {
         -Long Id
@@ -22,13 +24,14 @@ classDiagram
         -Long Id
         -String Name
         -Boolean Landable
-        -Double Longitude
-        -Double Latitude
+        -JSON PoligonGeo %% Area maybe? 
     }
 
     class Location {
         -Long Id
         -String Shortcode
+        -Double Longitude
+        -Double Latitude
     }
 
     class SiteType {
@@ -102,4 +105,10 @@ classDiagram
         -String Note
     }
 
+    class Helicopter {
+        -Long Id
+        -String ICAOnumber
+        -String Registration  %% tailnumber
+        -String model
+    }
 ```
