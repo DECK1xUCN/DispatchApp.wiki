@@ -5,10 +5,13 @@ classDiagram
     DailyFlightReport --> Flight : - Flights List Flight
     Flight --> Site : - Site To \n- Site From \n- Site Via
     DailyUpdate --> NoFlightReport : - NoFlightReport? NoFlightReport
-    DailyUpdate --> Maintenance : - Maintenances List Maintenance
+    NoFlightReport --> Maintenance : - Maintenance Maintenance
+    NoFlightReport --> BaseAndEquipment : - BaseAndEquipment BaseAndEquipment 
     DailyFlightReport --> DailyUpdate : - DailyUpdate DailyUpdate
     Site --> SiteType : - SiteType SiteType
+    Site --> Location : - Locations list Location
     Flight --> DelayCode : - DelayCodes List DelayCode
+    Location --> LocationType : - LocationType LocationType
 
     class Company {
         -Long Id
@@ -18,17 +21,27 @@ classDiagram
     class Site {
         -Long Id
         -String Name
-        -String Callsign
         -Boolean Landable
         -Double Longitude
         -Double Latitude
     }
 
+    class Location {
+        -Long Id
+        -String Shortcode
+    }
+
     class SiteType {
-        <<enumeration>>
-        Windmill
+        Windfarm
         Rig
+    }
+
+    class LocationType {
+        <<enumeration>>
+        InstallationVessel
+        OffShoreShip
         Airport
+        Heliport
     }
 
     class DailyFlightReport {
@@ -82,6 +95,11 @@ classDiagram
         -Boolean Planned
         -Boolean Unplanned
         -Int DurationMinutes
+    }
+
+    class BaseAndEquipment {
+        -Long Id
+        -String Note
     }
 
 ```
